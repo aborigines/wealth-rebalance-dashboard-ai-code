@@ -52,7 +52,7 @@ cd rebalance
 python .\prep-data\scripts\verify-sqlite-to-wasm.py
 python .\prep-data\scripts\check-ui-i18n.py
 
-# 4) Serve the static site (no worker, no API) at http://127.0.0.1:8787/
+# 4) Serve the static site at http://127.0.0.1:8787/ (no wrangler needed)
 python -m http.server 8787 --directory cloudflare\public
 
 # 5) Build the deployable folder (adds .nojekyll, ready for GitHub/Cloudflare Pages)

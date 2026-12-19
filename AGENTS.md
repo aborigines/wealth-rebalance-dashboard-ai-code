@@ -13,7 +13,7 @@ commands that are not in these scripts/manifests.
   it with every engine change, or the SPA keeps running the old engine.
 - `rebalance/prep-data/` — `sync-data.ps1|sh` (rebuilds `data/quant.sqlite` + `data/signals/`, then copies
   both into `cloudflare/public/data/`; `scripts/build-static.py` bundles the site into `dist/`).
-- `rebalance/cloudflare/public/` — **static** ESM SPA (no worker, no API): `data/quant.sqlite` and
+- `rebalance/cloudflare/public/` — **static** ESM SPA (no required API): `data/quant.sqlite` and
   `data/signals/latest.json` are committed files fetched relatively (no bundler, no npm deps; CDN
   scripts carry SRI `integrity`). Deploy target = `dist/` from `scripts/build-static.py`.
   The Cloudflare Worker files (`src/index.js`, `wrangler.toml`, `package.json`) are kept as an

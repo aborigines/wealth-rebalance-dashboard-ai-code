@@ -46,6 +46,11 @@ def main():
     # JS syntax
     node = find_node()
     js_files = sorted(PUBLIC.glob("js/*.js")) + [PUBLIC / "wasm-bridge.js"]
+    # Phase 102.1 restored the Cloudflare Worker surface (optional deploy path);
+    # keep its source under the same node --check gate when present.
+    worker_src = ROOT / "cloudflare" / "src" / "index.js"
+    if worker_src.exists():
+        js_files.append(worker_src)
     if node:
         tmp = ROOT / "_check_tmp.mjs"
         all_ok = True

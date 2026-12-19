@@ -34,7 +34,7 @@ def main() -> int:
         print(f"BLOCKED: public dir not found: {PUBLIC_DIR}")
         return 1
     if not DB_PATH.is_file():
-        print(f"BLOCKED: {DB_PATH} missing - run prep-data/scripts/sync-data.ps1 first")
+        print(f"BLOCKED: {DB_PATH} missing - run prep-data/sync-data.ps1 first")
         return 1
 
     if out.exists():

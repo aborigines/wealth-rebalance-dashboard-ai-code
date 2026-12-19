@@ -1,6 +1,6 @@
 name: Deploy static site to GitHub Pages
 
-# Phase 102: the app is a static SPA (no worker, no API). CI just builds
+# Phase 102: the app is a static SPA (the Cloudflare Worker stays optional). CI just builds
 # `rebalance/dist` from the committed sources and publishes it.
 
 on:
